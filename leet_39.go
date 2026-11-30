@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"sort"
+	"strconv"
 )
 
 func combinationSum39(candidates []int, target int) [][]int {
@@ -66,4 +67,46 @@ func combinationSum39(candidates []int, target int) [][]int {
 	}
 
 	return rrs
+}
+
+func xcombinationSum39(candidates []int, target int) [][]int {
+	res := [][]int{}
+	xcombin(candidates, []int{}, 0, target, &res)
+
+	rr := [][]int{}
+	m := map[string]bool{}
+	for _, v := range res {
+		sort.Ints(v)
+		x := ""
+		for _, i := range v {
+			x += strconv.FormatInt(int64(i), 10)
+		}
+		if _, ok := m[x]; !ok {
+			rr = append(rr, v)
+			m[x] = true
+		}
+	}
+
+	return rr
+}
+
+func xcombin(candi, path []int, cur, target int, res *[][]int) {
+	if cur == target {
+		t := append([]int{}, path...)
+		*res = append(*res, t)
+		return
+	}
+
+	for _, v := range candi {
+		cur += v
+		if cur > target {
+			cur -= v
+			continue
+		}
+
+		path = append(path, v)
+		xcombin(candi, path, cur, target, res)
+		path = path[:len(path)-1]
+		cur -= v
+	}
 }

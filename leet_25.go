@@ -43,3 +43,43 @@ func rre(ll []*ListNode, l, r int) {
 		ll[i].Next = ll[i-1]
 	}
 }
+
+func reverseKGroup25(head *ListNode, k int) *ListNode {
+	if k == 1 {
+		return head
+	}
+
+	hair := &ListNode{Next: head}
+	tail := hair
+	pre := hair
+	for head != nil {
+
+		for i := 0; i < k; i++ {
+			tail = tail.Next
+			if tail == nil {
+				return hair.Next
+			}
+		}
+
+		nh := rre25(pre, tail)
+		pre = nh
+		tail = nh
+	}
+
+	return hair.Next
+
+}
+
+func rre25(pre, tail *ListNode) *ListNode {
+	tn := tail.Next
+	cur := pre.Next
+	for cur.Next != tn {
+		next := cur.Next
+
+		cur.Next = next.Next
+		next.Next = pre.Next
+		pre.Next = next
+	}
+
+	return cur
+}

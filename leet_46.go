@@ -37,3 +37,34 @@ func makePremute(nums []int, r [][]int) [][]int {
 
 	return res
 }
+
+func xpermute46(nums []int) [][]int {
+	res := [][]int{}
+	m := map[int]bool{}
+	for _, v := range nums {
+		m[v] = false
+	}
+	xper(m, []int{}, &res)
+	return res
+}
+
+func xper(m map[int]bool, path []int, res *[][]int) {
+	if len(path) == len(m) {
+		t := append([]int{}, path...)
+		*res = append(*res, t)
+		return
+	}
+
+	for v, f := range m {
+		if f {
+			continue
+		}
+
+		m[v] = true
+		path = append(path, v)
+		xper(m, path, res)
+		path = path[:len(path)-1]
+		m[v] = false
+	}
+
+}

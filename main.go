@@ -20,12 +20,141 @@ import (
 
 func main() {
 
-	fmt.Println(combinationSum39([]int{39, 29, 21, 37, 20, 40, 34, 16, 17, 36, 14, 35, 33, 15, 27, 26, 38, 11, 13, 24, 10, 32, 22, 25, 19, 23, 28, 31, 12, 30}, 28))
-
 	// xx := &TreeNode{Val: 5, Left: &TreeNode{Val: 1}, Right: &TreeNode{Val: 4, Left: &TreeNode{Val: 3}, Right: &TreeNode{Val: 6}}}
-	// ll := &ListNode{Val: 1, Next: &ListNode{Val: 2, Next: &ListNode{Val: 3, Next: &ListNode{Val: 4, Next: &ListNode{Val: 5}}}}}
+	// ll := &ListNode{Val: 1, Next: &ListNode{Val: 26, Next: &ListNode{Val: 13, Next: &ListNode{Val: 14, Next: &ListNode{Val: 65}}}}}
 	// ll := []*ListNode{{Val: 12, Next: nil}, &ListNode{Val: 2, Next: &ListNode{Val: 3, Next: nil}}}
+	// grid := [][]byte{
+	// 	{'1','1','0','0','0'},
+	// 	{'1','1','0','0','0'},
+	// 	{'0','0','1','0','0'},
+	// 	{'0','0','0','1','1'},
+	// }
 
+	// board := [][]byte{{'A','B','C','E'}, {'S','F','C','S'}, {'A','D','E','E'}}
+	// words :=  "SEE"
+
+	// board := [][]byte{{'o'}}
+	// words := []string{"o"}
+
+	fmt.Println(longestPalindrome5("baba1"))
+
+}
+
+func print1000() {
+	c1 := make(chan int, 1)
+	c2 := make(chan int, 1)
+	c3 := make(chan int, 1)
+
+	go func() {
+		var val int
+		for {
+			val = <-c1
+			fmt.Println(val)
+			c3 <- 1
+		}
+	}()
+
+	for i := 0; i < 99; i++ {
+		go func() {
+			var val int
+			for {
+				val = <-c2
+				fmt.Println(val)
+				c3 <- 1
+			}
+		}()
+	}
+
+	for i := 1; i <= 1000; i++ {
+		if i%10 == 1 {
+			c1 <- i
+		} else {
+			c2 <- i
+		}
+		<-c3
+	}
+
+}
+
+func printabc() {
+	c1 := make(chan string, 1)
+	c2 := make(chan int, 1)
+
+	for i := 0; i < 3; i++ {
+		go func() {
+			var val string
+			for {
+				val = <-c1
+				fmt.Print(val)
+				c2 <- 1
+			}
+		}()
+	}
+
+	arr := []string{"a", "b", "c"}
+	for i := 0; i < 10; i++ {
+		for j := 0; j < 3; j++ {
+			c1 <- arr[j]
+			<-c2
+		}
+	}
+}
+
+func print12() {
+	c1 := make(chan int, 1)
+	c2 := make(chan int, 2)
+
+	go func() {
+		var i int
+		for i < 100 {
+			i = <-c1
+			fmt.Println(i)
+			i++
+			c2 <- i
+		}
+	}()
+
+	go func() {
+		var i int
+		for i < 100 {
+			i = <-c2
+			fmt.Println(i)
+			i++
+			c1 <- i
+		}
+	}()
+
+	c1 <- 1
+
+	time.Sleep(time.Second)
+
+}
+
+func golimit10() {
+	c1 := make(chan int, 10)
+
+	for i := 0; i < 10; i++ {
+		c1 <- i
+		go func(x int) {
+			fmt.Println("x", x)
+			<-c1
+		}(i)
+	}
+
+	go func() {
+		var i int
+		for i < 100 {
+			i++
+			c1 <- i
+			go func(x int) {
+				fmt.Println(x)
+				x++
+				<-c1
+			}(i)
+		}
+	}()
+
+	time.Sleep(time.Second)
 }
 
 func (l ListNode) String() string {

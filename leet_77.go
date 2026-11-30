@@ -31,3 +31,27 @@ func makeCombine(i, j int, r [][]int) [][]int {
 	}
 	return res
 }
+
+func combine77(n int, k int) [][]int {
+	res := [][]int{}
+
+	xcom(1, n, k, &res, []int{})
+	return res
+}
+
+func xcom(i, n, k int, res *[][]int, path []int) {
+	if len(path) == k {
+		t := append([]int{}, path...)
+		*res = append(*res, t)
+		return
+	}
+
+	for ; i <= n; i++ {
+		path = append(path, i)
+
+		xcom(i+1, n, k, res, path)
+
+		path = path[:len(path)-1]
+	}
+
+}

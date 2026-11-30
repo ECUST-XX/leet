@@ -41,3 +41,27 @@ func reverseBetween(head *ListNode, left int, right int) *ListNode {
 
 	return ll[0]
 }
+
+func reverseBetween92(head *ListNode, left int, right int) *ListNode {
+	if left == right {
+		return head
+	}
+	hair := &ListNode{Val: -1, Next: head}
+
+	pre := hair
+	cur := head
+	for i := 1; i < left; i++ {
+		pre = cur
+		cur = cur.Next
+	}
+
+	for i := left; i < right; i++ {
+		next := cur.Next
+
+		cur.Next = next.Next
+		next.Next = pre.Next
+		pre.Next = next
+	}
+
+	return hair.Next
+}

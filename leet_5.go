@@ -42,3 +42,44 @@ func lp2(str string, ll, s, e int) (int, int) {
 
 	return s, e
 }
+
+// todo
+func longestPalindrome5(s string) string {
+	if len(s) <= 1 {
+		return s
+	}
+
+	dp := [][]bool{}
+	for i := 0; i < len(s); i++ {
+		dp = append(dp, make([]bool, len(s)))
+		dp[i][i] = true
+	}
+
+	ml := 1
+	l := 0
+	for i := 1; i < len(s); i++ {
+		for j := 0; j < i; j++ {
+			if s[i] != s[j] {
+				dp[j][i] = false
+			} else {
+				if i-j == 1 {
+					dp[j][i] = true
+					if ml < 2 {
+						ml = 2
+						l = i - 1
+					}
+				} else {
+					if dp[j+1][i-1] == true {
+						dp[j][i] = true
+						if ml < i-j+1 {
+							ml = i - j + 1
+							l = j
+						}
+					}
+				}
+			}
+		}
+	}
+
+	return s[l : l+ml]
+}

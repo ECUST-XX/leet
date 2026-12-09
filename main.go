@@ -35,8 +35,12 @@ func main() {
 
 	// board := [][]byte{{'o'}}
 	// words := []string{"o"}
+	// bb:=[][]byte{{'X','X','X','X'},{'X','O','O','X'},{'X','X','O','X'},{'X','O','X','X'}}
+	// equations := [][]string{{"x1", "x2"}, {"x2", "x3"}, {"x1", "x4"}, {"x2", "x5"}}
+	// values := []float64{3.0, 0.5, 3.4, 5.6}
+	// queries := [][]string{{"x2", "x4"}}
 
-	fmt.Println(longestPalindrome5("baba1"))
+ 	fmt.Println(change(5,[]int{1,2,5}))
 
 }
 

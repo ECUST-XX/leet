@@ -1,16 +1,34 @@
 package main
 
-import "fmt"
+type Node133 struct {
+	Val       int
+	Neighbors []*Node133
+}
 
-func hammingWeight(num uint32) int {
-	ns := fmt.Sprintf("%b", num)
+func cloneGraph(node *Node133) *Node133 {
+	m := map[int]*Node133{}
+	return deepCopy(node, m)
+}
 
-	res := 0
-	for _, v := range ns {
-		if v == '1' {
-			res++
-		}
+func deepCopy(node *Node133, m map[int]*Node133) *Node133 {
+	if node == nil {
+		return nil
+	}
+	if v, ok := m[node.Val]; ok {
+		return v
 	}
 
-	return res
+	n := &Node133{
+		Val:       node.Val,
+		Neighbors: make([]*Node133, 0, len(node.Neighbors)),
+	}
+
+	m[node.Val] = n
+
+	for _, v := range node.Neighbors {
+		nc := deepCopy(v, m)
+		n.Neighbors = append(n.Neighbors, nc)
+	}
+
+	return n
 }

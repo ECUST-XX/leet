@@ -24,3 +24,30 @@ func trap42(height []int) int {
 
 	return res
 }
+
+func xtrap42(height []int) int {
+	st := [][]int{}
+	res := 0
+	height = append([]int{0}, height...)
+	height = append(height, 0)
+	for i := 0; i < len(height); i++ {
+
+		for len(st) > 1 && st[len(st)-1][0] <= height[i] {
+			last := st[len(st)-1]
+			st = st[:len(st)-1]
+
+			left := st[len(st)-1]
+			LorR := min(left[0], height[i])
+
+			r := (i - left[1] - 1) * (LorR - last[0])
+			if r < 0 {
+				break
+			}
+			res += r
+		}
+
+		st = append(st, []int{height[i], i})
+	}
+
+	return res
+}
